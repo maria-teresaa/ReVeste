@@ -4,42 +4,40 @@ using TMPro;
 
 public class nivel_roupeiro : MonoBehaviour
 {
-    public Slider barraXP;
-    public TMP_Text textoNivel;
+    public int level;
+    public int currentExp;
+    public int expToLevel = 10;
+    public float expGrowthMultiplier =1.2f;
+    public Slider nvlSlider;
+    public TMP_Text currentLevelText;
 
-    public int nivel = 1;
-    public int xpAtual = 0;
-    public int xpPorNivel = 100;
-
-    void Start()
+    private void Start()
     {
-        AtualizarUI();
+        UpdateUI();
+    }
+    
+    public void GainExperience(int amount)
+    {
+        currentExp += amount;
+        if(currentExp>= expToLevel)
+        {
+            LevelUp();
+        }
+
+        UpdateUI();
     }
 
-    public void GanharXP(int quantidade)
+    public void LevelUp()
     {
-        xpAtual += quantidade;
-
-        while (xpAtual >= xpPorNivel)
-        {
-            xpAtual -= xpPorNivel;
-            nivel++;
-        }
-
-        AtualizarUI();
+        level++;
+        currentExp -= expToLevel;
+        expToLevel = Mathf.RoundToInt(expToLevel * expGrowthMultiplier);
     }
 
-    void AtualizarUI()
+    public void UpdateUI()
     {
-        if (barraXP != null)
-        {
-            barraXP.maxValue = xpPorNivel;
-            barraXP.value = xpAtual;
-        }
-
-        if (textoNivel != null)
-        {
-            textoNivel.text = "Nível " + nivel;
-        }
+        nvlSlider.maxValue=expToLevel;
+        nvlSlider.value = currentExp;
+        currentLevelText.text="Nivel: " + level;
     }
 }

@@ -9,6 +9,7 @@ public class VestirPeca : MonoBehaviour
 
     public void SelecionarPeca(int indice)
     {
+        Debug.Log("Clicou na peça: " + indice);
         if (pecasDaCategoria == null || indice < 0 || indice >= pecasDaCategoria.Length) return;
 
         if (indiceAtual == indice && pecasDaCategoria[indice].activeSelf)
@@ -28,7 +29,7 @@ public class VestirPeca : MonoBehaviour
 
         if (gestorNivel != null)
         {
-            gestorNivel.GanharXP(xpPorTroca);
+            gestorNivel.GainExperience(xpPorTroca);
         }
     }
 }
