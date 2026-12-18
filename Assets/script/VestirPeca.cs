@@ -9,8 +9,8 @@ public class VestirPeca : MonoBehaviour
 
     public void SelecionarPeca(int indice)
     {
-        Debug.Log("Clicou na peça: " + indice);
         if (pecasDaCategoria == null || indice < 0 || indice >= pecasDaCategoria.Length) return;
+        if (pecasDaCategoria[indice] == null) return;
 
         if (indiceAtual == indice && pecasDaCategoria[indice].activeSelf)
         {
@@ -21,7 +21,10 @@ public class VestirPeca : MonoBehaviour
 
         for (int i = 0; i < pecasDaCategoria.Length; i++)
         {
-            pecasDaCategoria[i].SetActive(false);
+            if (pecasDaCategoria[i] != null)
+            {
+                pecasDaCategoria[i].SetActive(false);
+            }
         }
 
         pecasDaCategoria[indice].SetActive(true);

@@ -30,7 +30,7 @@ public class nivel_roupeiro : MonoBehaviour
     public void LevelUp()
     {
         level++;
-        currentExp -= expToLevel;
+        currentExp = 0;
         expToLevel = Mathf.RoundToInt(expToLevel * expGrowthMultiplier);
     }
 
